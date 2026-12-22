@@ -25,6 +25,26 @@ main{max-width:1150px;margin:auto;padding:20px 16px 60px}.hero{padding:22px;bord
 .citycheck{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #263b2d}
 .citycheck input{accent-color:var(--green);margin-top:4px}
 
+
+.cottageGrid{display:grid;grid-template-columns:1fr;gap:14px;margin:16px 0}
+.cottageGrid .panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}
+.cottagePreview{background:linear-gradient(#9dbda8 0%,#bfd0b2 56%,#708b65 56%,#4e6848 100%);border-radius:12px;overflow:hidden}
+#cottageIso{width:100%;height:auto;display:block;image-rendering:pixelated}
+.cottageStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.cottageStats div{background:#0c1710;border:1px solid var(--line);border-radius:10px;padding:9px}
+.cottageStats b,.cottageStats small{display:block}.cottageStats b{font-size:19px}.cottageStats small{font-size:11px;color:var(--muted)}
+.cottageProgress{height:8px;border-radius:20px;background:#09110b;overflow:hidden}.cottageProgress span{display:block;width:0;height:100%;background:var(--green)}
+.cottageMaterials{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cottageMat{display:flex;gap:8px;align-items:center;padding:8px;border-radius:9px;background:#0d1911;border:1px solid var(--line);font-size:12px}
+.cottageMat input{width:17px;height:17px;accent-color:var(--green)}
+.cottagePlan{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;max-width:440px}
+.cottageCell{aspect-ratio:1;border-radius:3px;display:grid;place-items:center;font-size:9px;font-weight:900;color:#101610;overflow:hidden}
+.cottageLegend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--muted)}
+.cottageLegend span:nth-child(1){color:#999}.cottageLegend span:nth-child(2){color:#c69b63}.cottageLegend span:nth-child(3){color:#a77b58}.cottageLegend span:nth-child(4){color:#8bcbd1}
+.cottageNav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px}
+.cottageNav b{font-size:12px;color:var(--muted)}
+.cottageWide{grid-column:1/-1}
+@media(min-width:820px){.cottageGrid{grid-template-columns:1.15fr .85fr}.cottageWide{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -36,10 +56,35 @@ main{max-width:1150px;margin:auto;padding:20px 16px 60px}.hero{padding:22px;bord
 <div class="toolbar"><input id="search" placeholder="Search builds…"><select id="category"><option value="all">All categories</option><option>Starter</option><option>Medieval</option><option>Farms</option><option>Modern</option><option>Infrastructure</option><option>Houses</option><option>Decorations</option><option>Interiors</option><option>Landscaping</option><option>Survival</option><option>Redstone</option><option>Civic</option><option>Industrial</option></select><select id="difficulty"><option value="all">Any difficulty</option><option>Easy</option><option>Medium</option></select></div>
 <div class="grid" id="cards"></div>
 </section>
+
+<section id="cottageLab" class="hidden">
+<button class="back" id="cottageBack">← Back to gallery</button>
+<div class="hero"><span class="tag">BLOCK-BY-BLOCK BUILD LAB • BEDROCK FIRST</span><h1>Medieval Survival Cottage</h1>
+<p>This guide uses Minecraft block names and a shared placement grid: the isometric preview, material counts, and top-down layer plans are generated from the same data.</p></div>
+<div class="cottageGrid">
+ <div class="panel">
+  <h2>Finished block-build preview</h2><div class="cottagePreview"><canvas id="cottageIso" width="720" height="440"></canvas></div>
+  <div class="toolbar"><button class="active" data-cview="finished">Finished</button><button data-cview="walls">Walls</button><button data-cview="roof">Roof</button></div>
+  <div class="cottageStats"><div><b>9 × 7</b><small>footprint</small></div><div><b>7</b><small>layers</small></div><div><b id="cottageTotal">—</b><small>placed blocks</small></div></div>
+  <p class="muted small">Original voxel-style schematic made only from named Minecraft block types; not a screenshot or downloadable world.</p>
+ </div>
+ <div class="panel">
+  <h2>Materials checklist</h2><p class="muted">Tick each material type as you gather it. Progress saves in this browser.</p><div class="cottageProgress"><span id="cottageBar"></span></div><p class="muted small" id="cottageProgressText">0% collected</p><div id="cottageMaterials" class="cottageMaterials"></div>
+ </div>
+ <div class="panel">
+  <h2>Construction stages</h2><div class="toolbar" id="cottageLayerButtons"></div><h3 id="cottageStageTitle"></h3><p id="cottageStageText"></p><div class="cottageNav"><button id="cottagePrev">← Previous</button><b id="cottageStageCount">Layer 1 of 7</b><button id="cottageNext">Next →</button></div>
+ </div>
+ <div class="panel">
+  <h2>Top-down block placement</h2><p class="muted small" id="cottagePlanCaption">Layer 1 • Foundation. Front entrance is at the bottom.</p><div id="cottagePlan" class="cottagePlan"></div>
+  <div class="cottageLegend"><span>■ Cobblestone</span><span>■ Oak planks/logs</span><span>■ Spruce roof</span><span>■ Glass pane</span></div>
+ </div>
+ <div class="panel cottageWide"><h2>Orientation & controls</h2><p><b>Front:</b> south edge (bottom of the plan). Mark a 9-wide east–west by 7-deep north–south rectangle. The door is centered on the south wall.</p><p><b>PS5 / Bedrock:</b> build directly from the plan; coordinates are optional. Use the same block positions shown in each layer. Java uses the same ordinary building blocks and footprint.</p><p class="muted small">Blueprint status: prototype. Verify stair facing and roof connections in a test world before relying on it as a finished survival blueprint. Optional furnishings are not included in the structural count.</p></div>
+</div>
+</section>
 <section id="detail" class="hidden">
 <button class="back" id="back">← Back to gallery</button>
 <div class="detail"><div class="panel"><div class="sectionhead"><div><span class="tag" id="dcat"></span><h2 id="dtitle"></h2><div class="muted" id="dmeta"></div></div><button id="save">☆ Save build</button></div>
-<div id="preview"></div><p class="muted" id="ddesc"></p><div class="notice">Build visuals are original schematic diagrams, not screenshots of finished Minecraft builds. Footprints and material counts are planning estimates; check each stage in your world and adjust for terrain and edition.</div>
+<div id="preview"></div><p class="muted" id="ddesc"></p><div class="notice">Most gallery entries are concept schematics. The Medieval Survival Cottage has a dedicated block-grid guide with linked preview, material counts and layer plans; it remains a prototype until play-tested in Minecraft.</div>
 <h3>Materials checklist</h3><div class="muted small" id="matcount"></div><div class="progress"><div id="matbar"></div></div><div id="materials"></div></div>
 <div class="panel"><span class="tag">INTERACTIVE WALKTHROUGH</span><h2 id="stepheading"></h2><div class="muted small" id="stepcount"></div><div id="diagram"></div><p class="steptext" id="steptext"></p><div class="notice" id="stepnote"></div><div class="stepnav"><button id="prev">← Previous</button><button class="primary" id="next">Next stage →</button></div><p class="muted small">Tip: Tap through each stage. The diagram changes to show the next layer or construction phase.</p></div></div>
 </section>
@@ -337,5 +382,53 @@ document.querySelectorAll('[data-mapmode]').forEach(b=>b.onclick=()=>{document.q
 cityMap();cityGuideCards();
 
 renderCards(builds);
+(function(){
+ const card=document.createElement('article');card.className='card';
+ card.innerHTML='<div class="thumb" style="background:linear-gradient(135deg,#78966f,#d0c6a0);display:grid;place-items:center;font-size:42px">▦</div><div class="cardbody"><span class="tag">Medieval • Detailed guide</span><span class="tag">Bedrock first</span><h3>Medieval Survival Cottage — Block-by-block Lab</h3><div class="muted small">9 × 7 footprint • 7 construction layers</div><p class="muted">Shared Minecraft block grid powers the 3D preview, material quantities and layer plans.</p><button class="primary" onclick="openCottageLab()">Open detailed build lab →</button></div>';
+ document.getElementById('cards').prepend(card);
+})();
+
+// Detailed Medieval Cottage Lab — preview, materials and layer maps share one block grid.
+(function(){
+const el=id=>document.getElementById(id);
+const blockNames={C:'Cobblestone',F:'Oak Planks',L:'Oak Log',S:'Spruce Stairs',P:'Spruce Planks',G:'Glass Pane',D:'Oak Door'};
+const blockColors={C:'#777b78',F:'#b1844e',L:'#76502f',S:'#76543a',P:'#916a46',G:'#8bcbd1',D:'#a06f3d'};
+const W=9,H=7,grid=Array.from({length:7},()=>Array.from({length:H},()=>Array(W).fill('')));
+const put=(y,z,x,b)=>grid[y][z][x]=b;
+for(let z=0;z<H;z++)for(let x=0;x<W;x++)put(0,z,x,(z===0||z===H-1||x===0||x===W-1)?'C':'F');
+// lower walls with doorway opening
+for(let z=0;z<H;z++)for(let x=0;x<W;x++)if(z===0||z===H-1||x===0||x===W-1)if(!(z===H-1&&x===4))put(1,z,x,'F');
+put(1,6,4,'D');
+for(let y=2;y<=4;y++)for(let z=0;z<H;z++)for(let x=0;x<W;x++)if(z===0||z===H-1||x===0||x===W-1){
+ const windowRow=y===3&&((z===0||z===H-1)&&(x===3||x===5)||(x===0||x===W-1)&&z===3);
+ if(windowRow)put(y,z,x,'G');else if(!(z===H-1&&x===4))put(y,z,x,'F');
+}
+for(let y=1;y<=4;y++)for(const [z,x] of [[0,0],[0,8],[6,0],[6,8]])put(y,z,x,'L');
+for(let x=0;x<W;x++){put(5,0,x,'S');put(5,6,x,'S');put(6,1,x,'S');put(6,5,x,'S');put(6,2,x,'P');put(6,3,x,'P');put(6,4,x,'P')}
+const stages=[
+['Foundation and floor','Mark a 9 × 7 rectangle. Place cobblestone around the full outside edge. Fill the 7 × 5 interior with oak planks. The front is the south edge (bottom of the plan).'],
+['Lower wall frame','Build the first wall course around the perimeter with oak planks. Leave the centered front doorway open. Place the oak door in that opening, facing outward.'],
+['Wall course two','Continue the perimeter walls one block higher. Keep the four corner oak-log pillars visible and continuous.'],
+['Windows','Build the next wall course. Use glass panes at the center window positions shown in the top-down plan.'],
+['Wall top and eaves','Complete the wall height. Check that the centered door and four window openings are clear before starting the roof.'],
+['Lower roof rows','Place spruce stairs along the north and south roof edges across the 9-block width. Orient stair faces toward the outer eaves.'],
+['Upper roof and ridge','Add the upper stair rows and fill the center ridge strip with spruce planks. Furnish the inside with optional bed, crafting table, chest and torches.']
+];
+let layer=0,view='finished',materials=JSON.parse(localStorage.getItem('bv_cottage_materials')||'{}');
+const counts={};grid.forEach(L=>L.forEach(row=>row.forEach(b=>{if(b)counts[blockNames[b]]=(counts[blockNames[b]]||0)+1})));
+el('cottageTotal').textContent=Object.values(counts).reduce((a,b)=>a+b,0);
+function renderMats(){el('cottageMaterials').innerHTML=Object.entries(counts).map(([name,n])=>{let code=Object.keys(blockNames).find(k=>blockNames[k]===name);return `<label class="cottageMat"><input type="checkbox" data-mat="${name}" ${materials[name]?'checked':''}><span style="display:inline-block;width:16px;height:16px;background:${blockColors[code]};border:1px solid #ffffff55;border-radius:3px"></span><span>${name}<br><b>× ${n}</b></span></label>`}).join('');el('cottageMaterials').querySelectorAll('input').forEach(i=>i.onchange=()=>{materials[i.dataset.mat]=i.checked;localStorage.setItem('bv_cottage_materials',JSON.stringify(materials));progress()});progress()}
+function progress(){let names=Object.keys(counts),done=names.filter(n=>materials[n]).length,p=Math.round(done/names.length*100);el('cottageBar').style.width=p+'%';el('cottageProgressText').textContent=p+'% of material types collected ('+done+'/'+names.length+')'}
+function plan(){let layerGrid=grid[layer];el('cottagePlan').innerHTML='';for(let z=0;z<H;z++)for(let x=0;x<W;x++){let b=layerGrid[z][x],d=document.createElement('div');d.className='cottageCell';d.style.background=b?blockColors[b]:'#d9e1d4';d.textContent=b||'';el('cottagePlan').appendChild(d)}el('cottagePlanCaption').textContent=stages[layer][0]+'. Front entrance is at the bottom.';el('cottageStageTitle').textContent=stages[layer][0];el('cottageStageText').textContent=stages[layer][1];el('cottageStageCount').textContent=`Layer ${layer+1} of 7`;el('cottageLayerButtons').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===layer))}
+stages.forEach((st,i)=>{let b=document.createElement('button');b.textContent='Layer '+(i+1);b.onclick=()=>{layer=i;plan()};el('cottageLayerButtons').appendChild(b)});
+el('cottagePrev').onclick=()=>{layer=Math.max(0,layer-1);plan()};el('cottageNext').onclick=()=>{layer=Math.min(6,layer+1);plan()};
+function cube(ctx,x,y,sx,sy,h,c){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+sx,y+sy);ctx.lineTo(x,y+2*sy);ctx.lineTo(x-sx,y+sy);ctx.closePath();ctx.fill();ctx.strokeStyle='#26352a';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x-sx,y+sy);ctx.lineTo(x,y+2*sy);ctx.lineTo(x,y+2*sy+h);ctx.lineTo(x-sx,y+sy+h);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(x+sx,y+sy);ctx.lineTo(x,y+2*sy);ctx.lineTo(x,y+2*sy+h);ctx.lineTo(x+sx,y+sy+h);ctx.closePath();ctx.fill();ctx.stroke()}
+function draw(){let c=el('cottageIso'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);let sx=22,sy=12,bh=24,ox=360,oy=125,max=view==='walls'?5:view==='roof'?7:7;for(let y=0;y<max;y++)for(let z=0;z<H;z++)for(let x=0;x<W;x++){let b=grid[y][z][x];if(!b)continue;if(view==='walls'&&y>4)continue;if(view==='roof'&&y<5)continue;cube(ctx,ox+(x-z)*sx,oy+(x+z)*sy-y*bh,sx,sy,bh,blockColors[b])}}
+document.querySelectorAll('[data-cview]').forEach(b=>b.onclick=()=>{view=b.dataset.cview;document.querySelectorAll('[data-cview]').forEach(x=>x.classList.toggle('active',x===b));draw()});
+function open(){['gallery','detail','city','learn','saved'].forEach(id=>el(id).classList.add('hidden'));el('cottageLab').classList.remove('hidden');layer=0;plan();draw();renderMats();window.scrollTo(0,0)}
+el('cottageBack').onclick=()=>{el('cottageLab').classList.add('hidden');el('gallery').classList.remove('hidden');window.scrollTo(0,0)};
+window.openCottageLab=open;
+renderMats();plan();draw();
+})();
 </script>
 </body></html>

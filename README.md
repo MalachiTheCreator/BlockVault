@@ -1,24 +1,18 @@
-# BlockVault V1
+# BlockVault V5 — Expanded Build Library
 
-A free, mobile-friendly Minecraft companion web app prototype.
+This release expands the original sample library into a broad catalog of 55+ build concepts across: Starter, Medieval, Modern, Farms, Infrastructure, Decorations, Interiors, Landscaping, Survival, Redstone, Houses, Civic and Industrial. Each catalog entry includes a footprint/scale, material checklist, and five-stage walkthrough.
 
-## Run locally
-Open `index.html` in a modern browser.
+## Included
+- Bedrock (PS5) selected by default; Java Edition toggle retained.
+- Search, category filters, difficulty filters, saved builds, and persistent material checklists.
+- Expanded architecture: cottages, blacksmith, castle, gatehouse, tavern, windmill, villas, mansions, apartments, skyscrapers, suburban, desert, mountain and floating homes.
+- Farms: barn, crop field, animal paddocks, sugar cane, greenhouse and fishing hut.
+- Infrastructure: roads, roundabout, station, suspension bridge, tunnel, lighthouse, airport, substation, bus terminal and canal lock.
+- Decorations, interiors, landscaping, survival bases, redstone layouts, civic buildings and industrial sites.
+- Existing interactive City Builder course and Minecraft learning index retained.
 
-## Publish free with GitHub Pages
-1. Create a GitHub account and a new public repository.
-2. Upload `index.html` to the repository root.
-3. Open repository Settings → Pages.
-4. Under Build and deployment, choose Deploy from a branch.
-5. Select `main` and `/ (root)`, then Save.
-6. Open the published Pages URL on your iPhone and use Share → Add to Home Screen.
+## Publish to the existing GitHub Pages site
+Upload only this `index.html` to the root of the existing `BlockVault` repository, replacing the current `index.html`, then commit to `main`. Keep GitHub Pages settings unchanged.
 
-## Included in V1
-- Responsive home screen and navigation
-- Searchable starter build library
-- Build detail pages with materials and step outlines
-- Encyclopedia topic index and starter entries
-- Favorites saved locally in the browser
-
-## Important
-The included builds and encyclopedia entries are starter examples, not a complete or verified Minecraft database. This project does not copy WBuilds' proprietary catalog. Expand it with independently sourced builds and appropriately licensed creator submissions. Verify recipes and mechanics against the target Minecraft edition/version before publishing.
+## Important accuracy note
+The illustrations are original schematic SVG diagrams, not real screenshots or exact block-by-block blueprints. The material counts are estimates and some designs need further detailed layer-by-layer plans and edition testing. Redstone and other mechanics can differ between Bedrock and Java. This version greatly expands the catalog but is not a claim of an exhaustive Minecraft encyclopedia.

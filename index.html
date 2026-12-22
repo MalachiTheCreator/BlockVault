@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BlockVault V5 • Expanded Build Library</title>
+<title>BlockVault • Minecraft Build Studio</title>
 <style>
 :root{--bg:#0a110d;--panel:#14231a;--panel2:#1c3023;--line:#31513b;--txt:#eef7ef;--muted:#a9bcae;--green:#78dc91;--gold:#f0cf78}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a3825 0,#0a110d 52%);color:var(--txt);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -45,16 +45,68 @@ main{max-width:1150px;margin:auto;padding:20px 16px 60px}.hero{padding:22px;bord
 .cottageNav b{font-size:12px;color:var(--muted)}
 .cottageWide{grid-column:1/-1}
 @media(min-width:820px){.cottageGrid{grid-template-columns:1.15fr .85fr}.cottageWide{grid-column:1/-1}}
+
+/* BlockVault Build Studio v7 */
+.studioHero{background:linear-gradient(130deg,#193c27,#101b14);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.studioLayout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);gap:14px}
+.studioCanvasWrap{background:#0b1210;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+#bv3d{width:100%;height:440px;display:block;touch-action:pan-y}
+.studioTools{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.studioTools button{padding:8px 10px;font-size:13px}
+.studioPanel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}
+.studioPanel h3{margin:0 0 8px}.studioLayers{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.studioLayers button{padding:7px 9px;font-size:12px}
+.studioMaterials{display:grid;grid-template-columns:1fr;gap:7px;max-height:340px;overflow:auto}
+.studioMaterial{display:grid;grid-template-columns:18px minmax(0,1fr) 75px;gap:8px;align-items:center;padding:7px;border:1px solid #2b4433;border-radius:9px;background:#0d1911;font-size:12px}
+.studioMaterial .swatch{width:16px;height:16px;border:1px solid #ffffff55;border-radius:4px}
+.studioMaterial input[type=number]{width:72px;padding:6px;font-size:12px}
+.studioProgress{height:9px;border-radius:20px;background:#26392c;overflow:hidden}.studioProgress span{height:100%;display:block;background:var(--green);width:0}
+.studioStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.studioStats div{background:#0c1710;border:1px solid var(--line);border-radius:10px;padding:9px}.studioStats b{display:block;font-size:19px}.studioStats small{color:var(--muted);font-size:11px}
+.studioStage{padding:10px;border:1px solid var(--line);border-radius:10px;margin:7px 0;background:#0d1911}.studioStage.active{border-color:var(--green);background:#193322}.studioStage p{margin:4px 0;color:var(--muted);font-size:13px}
+.studioLegend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:8px}.studioLegend span{display:flex;align-items:center;gap:5px}.studioLegend i{width:11px;height:11px;border-radius:2px;display:inline-block}
+.studioInfoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.studioSearch{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.studioSearch input{flex:1;min-width:170px}
+.studioTopic{cursor:pointer}.studioTopic:hover{border-color:var(--green)}
+@media(max-width:800px){.studioLayout{grid-template-columns:1fr}#bv3d{height:350px}.studioStats b{font-size:16px}}
+
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand">BLOCK<span>VAULT</span> <span class="sub">V5 • BUILD & LEARN PLATFORM</span></div><div class="sub">A growing Minecraft library for Bedrock PS5 and Java Edition.</div>
-<nav><button class="active" data-page="gallery">Build Gallery</button><button data-page="city">City Builder</button><button data-page="learn">Minecraft Guide</button><button data-page="saved">Saved Builds</button><select id="edition" aria-label="Edition"><option value="bedrock">Bedrock • PS5</option><option value="java">Java Edition</option></select></nav></div></header>
+<header><div class="wrap"><div class="brand">BLOCK<span>VAULT</span> <span class="sub">V7 • BUILD & LEARN PLATFORM</span></div><div class="sub">A growing Minecraft library for Bedrock PS5 and Java Edition.</div>
+<nav><button class="active" data-page="gallery">Build Gallery</button><button data-page="studio">Build Studio</button><button data-page="city">City Builder</button><button data-page="learn">Minecraft Guide</button><button data-page="saved">Saved Builds</button><select id="edition" aria-label="Edition"><option value="bedrock">Bedrock • PS5</option><option value="java">Java Edition</option></select></nav></div></header>
 <main>
 <section id="gallery">
 <div class="hero"><span class="tag">VISUAL BUILD LIBRARY</span><h1>Find your next project. Houses, medieval builds, farms, city infrastructure, interiors, decorations and more.</h1><p>Browse a much larger collection of original build concepts. Every entry includes a footprint, materials list and a five-stage walkthrough. Bedrock is selected by default for PS5; Java is supported with edition-aware reminders.</p></div>
 <div class="toolbar"><input id="search" placeholder="Search builds…"><select id="category"><option value="all">All categories</option><option>Starter</option><option>Medieval</option><option>Farms</option><option>Modern</option><option>Infrastructure</option><option>Houses</option><option>Decorations</option><option>Interiors</option><option>Landscaping</option><option>Survival</option><option>Redstone</option><option>Civic</option><option>Industrial</option></select><select id="difficulty"><option value="all">Any difficulty</option><option>Easy</option><option>Medium</option></select></div>
 <div class="grid" id="cards"></div>
+</section>
+
+
+<section id="studio" class="hidden">
+ <div class="studioHero"><span class="tag">BLOCKVAULT • BUILD ENGINE</span><h1>Build Studio</h1><p class="muted">Explore a block-accurate plan, rotate the structure, inspect construction layers, calculate materials and track what you have gathered. Bedrock is selected by default for PS5.</p>
+  <div class="toolbar"><select id="studioBuildSelect" aria-label="Choose a build"></select><button id="studioFavorite">☆ Save build</button><span class="tag" id="studioEditionTag">BEDROCK • PS5</span></div>
+ </div>
+ <div class="studioLayout">
+  <div class="studioPanel">
+   <div class="sectionhead"><div><h2 id="studioTitle">Medieval Survival Cottage</h2><div class="muted small" id="studioMeta">7 × 7 × 5 • Medium</div></div><span class="tag" id="studioCompat">Both editions</span></div>
+   <div class="studioCanvasWrap"><canvas id="bv3d" width="900" height="520" aria-label="Interactive Minecraft block model"></canvas></div>
+   <div class="studioTools"><button id="rotateLeft">↶ Rotate</button><button id="rotateRight">Rotate ↷</button><button id="zoomOut">− Zoom</button><button id="zoomIn">+ Zoom</button><button id="showAll">Show all layers</button><button id="ghostNext">Ghost next layer: off</button></div>
+   <div class="studioStats"><div><b id="statBlocks">0</b><small>placed blocks</small></div><div><b id="statMaterials">0</b><small>material types</small></div><div><b id="statLayers">0</b><small>construction layers</small></div></div>
+   <div class="muted small" id="selectedBlock">Tap a block in the viewer to inspect its Minecraft ID and coordinates.</div>
+   <div class="studioLegend" id="studioLegend"></div>
+  </div>
+  <div class="studioPanel">
+   <h3>Materials calculator</h3><p class="muted small">Counts are calculated from the actual layer grids. Enter how many items you have gathered; remaining quantities update automatically.</p>
+   <div class="studioProgress"><span id="studioGatherBar"></span></div><p class="muted small" id="studioGatherText">0% gathered</p>
+   <div class="studioMaterials" id="studioMaterials"></div>
+   <div class="toolbar"><button id="resetGathered">Reset gathered amounts</button></div>
+  </div>
+ </div>
+ <div class="studioInfoGrid">
+  <div class="studioPanel"><h3>Construction tutorial</h3><p class="muted small" id="stageIntro">Select a stage to highlight its layer in the viewer.</p><div class="studioLayers" id="studioLayerButtons"></div><div id="studioStageList"></div><div class="stepnav"><button id="studioPrev">← Previous</button><button class="primary" id="studioNext">Next stage →</button></div></div>
+  <div class="studioPanel"><h3>Layer placement map</h3><p class="muted small" id="layerCaption">Top-down grid • Front is south (bottom).</p><div id="studioTopGrid" class="cottagePlan"></div><div class="studioLegend" id="layerLegend"></div><p class="muted small">Grid coordinates: X increases left to right; Z increases top to bottom. Empty cells are not placed.</p></div>
+  <div class="studioPanel"><h3>Build notes</h3><div id="studioNotes" class="muted small"></div><div class="notice" style="margin-top:10px">Blueprints are data-driven schematics. Check orientation and edition-specific mechanics in a test world before using a guide for a large survival project.</div></div>
+ </div>
+ <div class="studioPanel" style="margin-top:14px"><h3>BlockVault data engine</h3><p class="muted small">This studio is driven by structured Minecraft block definitions, block placements, build stages and layer grids. The same data powers the viewer, placement map and material calculator. Saved progress is stored in this browser.</p><div class="toolbar"><button id="exportBuildData">Export build data (JSON)</button><button id="exportProgress">Export progress (JSON)</button></div></div>
 </section>
 
 <section id="cottageLab" class="hidden">
@@ -269,7 +321,7 @@ function renderStep(){let s=current.steps[step];$('stepheading').textContent=s[0
 $('prev').onclick=()=>{if(step>0){step--;renderStep()}};$('next').onclick=()=>{step=step===current.steps.length-1?0:step+1;renderStep()};$('back').onclick=()=>{$('detail').classList.add('hidden');$('gallery').classList.remove('hidden')};
 $('save').onclick=()=>{let a=JSON.parse(localStorage.getItem('bv_saved')||'[]');a=a.includes(current.id)?a.filter(x=>x!==current.id):[...a,current.id];localStorage.setItem('bv_saved',JSON.stringify(a));$('save').textContent=a.includes(current.id)?'★ Saved':'☆ Save build'};
 $('search').oninput=filtered;$('category').onchange=filtered;$('difficulty').onchange=filtered;
-document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');['gallery','city','learn','saved','detail'].forEach(x=>$(x).classList.add('hidden'));$(btn.dataset.page).classList.remove('hidden');if(btn.dataset.page==='saved'){let ids=JSON.parse(localStorage.getItem('bv_saved')||'[]');renderCards(builds.filter(b=>ids.includes(b.id)),'savedcards')}});
+document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');['gallery','studio','city','learn','saved','detail'].forEach(x=>$(x).classList.add('hidden'));$(btn.dataset.page).classList.remove('hidden');if(btn.dataset.page==='saved'){let ids=JSON.parse(localStorage.getItem('bv_saved')||'[]');renderCards(builds.filter(b=>ids.includes(b.id)),'savedcards')}});
 $('edition').onchange=()=>{if(current)$('dmeta').textContent=current.difficulty+' • '+current.size+' • '+$('edition').selectedOptions[0].text;localStorage.setItem('bv_edition',$('edition').value)};
 $('edition').value=localStorage.getItem('bv_edition')||'bedrock';
 const topics=[['Blocks & items','Block properties, tools, ores, storage and utility blocks.'],['Crafting & smelting','Recipes, furnace types, fuel and workstation uses.'],['Mobs & behavior','Hostile, passive and neutral mobs, drops and spawning.'],['Biomes & dimensions','Overworld, Nether, End and biome features.'],['Redstone','Signals, repeaters, comparators, pistons and farms.'],['Commands','Syntax, coordinates, selectors and command blocks.']];
@@ -430,5 +482,73 @@ el('cottageBack').onclick=()=>{el('cottageLab').classList.add('hidden');el('gall
 window.openCottageLab=open;
 renderMats();plan();draw();
 })();
+
+// ===== BlockVault v7 structured build engine =====
+(function(){
+ const $v=id=>document.getElementById(id);
+ const palette={
+  air:{id:'minecraft:air',name:'Air',color:'#17251c',symbol:'',stackSize:64,transparent:true},
+  cobble:{id:'minecraft:cobblestone',name:'Cobblestone',color:'#777b78',symbol:'C',stackSize:64},
+  spruce:{id:'minecraft:spruce_planks',name:'Spruce Planks',color:'#765334',symbol:'P',stackSize:64,substitutes:['minecraft:oak_planks']},
+  oak:{id:'minecraft:oak_planks',name:'Oak Planks',color:'#b58a50',symbol:'O',stackSize:64},
+  log:{id:'minecraft:spruce_log',name:'Spruce Log',color:'#59402e',symbol:'L',stackSize:64},
+  glass:{id:'minecraft:glass_pane',name:'Glass Pane',color:'#9ed9e3',symbol:'G',stackSize:64,transparent:true,shape:'pane'},
+  door:{id:'minecraft:spruce_door',name:'Spruce Door',color:'#986b40',symbol:'D',stackSize:64,heightInBlocks:2,transparent:true,shape:'door'},
+  stair:{id:'minecraft:spruce_stairs',name:'Spruce Stairs',color:'#513a2a',symbol:'S',stackSize:64,shape:'stair'},
+  stone:{id:'minecraft:stone_bricks',name:'Stone Bricks',color:'#898989',symbol:'B',stackSize:64},
+  slab:{id:'minecraft:spruce_slab',name:'Spruce Slab',color:'#765334',symbol:'s',stackSize:64,shape:'slab'}
+ };
+ const cell=(key,extra={})=>({key,...extra});
+ function makeCottage(){
+  const W=7,L=7,H=5, layers=[];
+  const blank=()=>Array.from({length:L},()=>Array(W).fill('.'));
+  let g=blank();for(let z=0;z<L;z++)for(let x=0;x<W;x++)g[z][x]=(z===0||z===L-1||x===0||x===W-1)?'cobble':'oak';
+  layers.push({y:1,label:'Foundation and floor',stageId:'foundation',grid:g});
+  g=blank();for(let z=0;z<L;z++)for(let x=0;x<W;x++)if(z===0||z===L-1||x===0||x===W-1){if(!(z===L-1&&x===3))g[z][x]=(x===0||x===W-1)&&(z===0||z===L-1)?'log':'spruce'};
+  g[L-1][3]=cell('door',{facing:'south',half:'bottom',hinge:'left'});layers.push({y:2,label:'Lower walls and doorway',stageId:'walls',grid:g});
+  g=blank();for(let z=0;z<L;z++)for(let x=0;x<W;x++)if(z===0||z===L-1||x===0||x===W-1){if((z===0||z===L-1)&&x===3)g[z][x]='glass';else if((x===0||x===W-1)&&z===3)g[z][x]='glass';else g[z][x]=(x===0||x===W-1)&&(z===0||z===L-1)?'log':'spruce'}
+  layers.push({y:3,label:'Upper walls and windows',stageId:'windows',grid:g});
+  g=blank();for(let z=0;z<L;z++)for(let x=0;x<W;x++)if(z===0||z===L-1||x===0||x===W-1)g[z][x]='log';layers.push({y:4,label:'Top wall frame',stageId:'frame',grid:g});
+  g=blank();for(let x=0;x<W;x++){g[0][x]=cell('stair',{facing:'north'});g[L-1][x]=cell('stair',{facing:'south'});g[1][x]='spruce';g[5][x]='spruce'}for(let z=1;z<L-1;z++){g[z][0]=cell('stair',{facing:'west'});g[z][W-1]=cell('stair',{facing:'east'})}for(let x=2;x<=4;x++)g[3][x]='slab';layers.push({y:5,label:'Roof eaves and ridge',stageId:'roof',grid:g});
+  return {id:'medieval-cottage-v7',title:'Medieval Survival Cottage',author:'BlockVault',category:'Medieval',subCategory:'Starter Homes',difficulty:'Medium',estimatedMinutes:40,dimensions:{width:W,length:L,height:H},compatibility:{bedrock:true,java:true,notes:'Basic block palette is shared. Verify stair orientation and door placement in your selected edition.'},palette,stages:[
+   {id:'foundation',title:'Foundation and floor',description:'Build a 7 × 7 footprint. Place cobblestone around the outside perimeter and fill the interior with oak planks.',targetLayers:[1],tips:'Keep the south edge at the front so the entrance lines up with the plan.'},
+   {id:'walls',title:'Lower walls and doorway',description:'Raise the first wall course around the perimeter. Leave the center of the south wall for the door. Corner posts use spruce logs.',targetLayers:[2],tips:'The door is represented by its lower half; the calculator counts its two occupied cells as one door item.'},
+   {id:'windows',title:'Upper walls and windows',description:'Continue the walls and place glass panes in the centered window openings shown in the layer map.',targetLayers:[3],tips:'Check the window positions from outside before adding the roof.'},
+   {id:'frame',title:'Top wall frame',description:'Complete the top wall frame and corner supports. Check that the openings remain clear.',targetLayers:[4],tips:'This layer creates a clean transition between walls and roof.'},
+   {id:'roof',title:'Roof eaves and ridge',description:'Add spruce stairs around the roof edges and spruce slabs along the ridge. Match the facing directions to the outer roof edges.',targetLayers:[5],tips:'Stair orientation is included in the placement data; test the roof in your world before copying at scale.'}
+  ],layers};
+ }
+ function makeTower(){const W=7,L=7,H=5,layers=[];for(let y=1;y<=H;y++){let grid=Array.from({length:L},()=>Array(W).fill('.'));for(let z=0;z<L;z++)for(let x=0;x<W;x++){let edge=z===0||z===L-1||x===0||x===W-1;if(y===1)grid[z][x]=edge?'stone':'cobble';else if(y<=4&&edge){if(y===2&&z===L-1&&x===3)grid[z][x]=cell('door',{facing:'south',half:'bottom'});else if(y===3&&((z===0||z===L-1)&&x===3||(x===0||x===W-1)&&z===3))grid[z][x]='glass';else grid[z][x]='stone'}else if(y===5&&edge)grid[z][x]=cell('stair',{facing:z===0?'north':z===L-1?'south':x===0?'west':'east'});}layers.push({y,label:['Foundation','Lower tower walls','Upper tower walls','Battlements','Lookout roof'][y-1],stageId:'tower-'+y,grid});}return {id:'stone-watchtower-v7',title:'Stone Medieval Watchtower',author:'BlockVault',category:'Medieval',subCategory:'Watchtowers',difficulty:'Medium',estimatedMinutes:55,dimensions:{width:W,length:L,height:H},compatibility:{bedrock:true,java:true,notes:'Basic masonry blocks work in both editions; test door and stair facing.'},palette,stages:layers.map((l,i)=>({id:l.stageId,title:l.label,description:['Lay the 7 × 7 stone foundation.','Raise the lower tower walls and leave the south-facing entrance.','Continue the walls and add the narrow window openings.','Build the upper defensive rim and lookout edge.','Finish the roofline and inspect all four sides.'][i],targetLayers:[l.y],tips:'Use the layer map and 3D viewer together to verify the placement.'})),layers};}
+ function makeFarm(){const W=9,L=7,layers=[];for(let y=1;y<=3;y++){let grid=Array.from({length:L},()=>Array(W).fill('.'));for(let z=0;z<L;z++)for(let x=0;x<W;x++){if(y===1)grid[z][x]=(z===0||z===L-1||x===0||x===W-1)?'oak':(z===3&&x===4?'cobble':'.');if(y===2&& (z===0||z===L-1||x===0||x===W-1))grid[z][x]='log';if(y===3&&z===3&&x===4)grid[z][x]='glass';}layers.push({y,label:['Plot border and irrigation','Fence posts and supports','Water marker and lighting plan'][y-1],stageId:'farm-'+y,grid});}return {id:'compact-farm-v7',title:'Compact Irrigated Crop Plot',author:'BlockVault',category:'Farms',subCategory:'Survival Farms',difficulty:'Easy',estimatedMinutes:20,dimensions:{width:W,length:L,height:3},compatibility:{bedrock:true,java:true,notes:'Crop hydration and growth rules are similar; use the edition-specific guide for mechanics.'},palette,stages:layers.map((l,i)=>({id:l.stageId,title:l.label,description:['Mark a 9 × 7 plot and create its border. Reserve the center for the irrigation channel.','Add the fence and support course around the outside. Leave an entrance gap.','Mark the water location and prepare the crop rows. Farmland, water and crops are gameplay steps rather than full solid-block layers.'][i],targetLayers:[l.y],tips:'This is a starter layout plan; farmland and crop states should be placed in-game.'})),layers};}
+ const buildsV7=[makeCottage(),makeTower(),makeFarm()];let active=buildsV7[0],activeY=1,stageIndex=0,angle=.72,zoom=30,showAll=false,ghost=false,gathered={},selected=null;
+ const stateKey='blockvault_workspace_v2';let workspace={edition:localStorage.getItem('bv_edition')||'bedrock',favorites:[],progress:{}};try{workspace={...workspace,...JSON.parse(localStorage.getItem(stateKey)||'{}')}}catch(e){}
+ function save(){localStorage.setItem(stateKey,JSON.stringify(workspace))}
+ function cellPlacement(c){return typeof c==='string'?{key:c}:c}
+ function collect(build,onlyY){let raw={};build.layers.filter(l=>onlyY===undefined||l.y===onlyY).forEach(l=>l.grid.forEach(row=>row.forEach(c=>{let p=cellPlacement(c),k=p.key;if(k==='.'||!build.palette[k]||k==='air')return;raw[k]=(raw[k]||0)+1})));return Object.entries(raw).map(([key,totalBlocksPlaced])=>{let d=build.palette[key],requiredItems=Math.ceil(totalBlocksPlaced/(d.heightInBlocks===2?2:1)),stackSize=d.stackSize||64,stacks=Math.floor(requiredItems/stackSize),remainder=requiredItems%stackSize,g=gathered[key]||0;return {key,definition:d,totalBlocksPlaced,requiredItems,stacks,remainder,stackDisplay:stacks?`${stacks} stack${stacks===1?'':'s'}${remainder?' + '+remainder:''}`:`${requiredItems}`,remainingItems:Math.max(0,requiredItems-g)}}).sort((a,b)=>b.requiredItems-a.requiredItems)}
+ function allCells(build){let out=[];build.layers.forEach(l=>l.grid.forEach((row,z)=>row.forEach((c,x)=>{let p=cellPlacement(c);if(p.key==='.'||!build.palette[p.key]||p.key==='air')return;out.push({x,y:l.y,z,p,d:build.palette[p.key]})})));return out}
+ function draw3d(){const c=$v('bv3d'),ctx=c.getContext('2d'),w=c.clientWidth||900,h=c.clientHeight||440,dpr=Math.min(devicePixelRatio||1,2);c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);let bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#14251c');bg.addColorStop(1,'#0b1210');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+  const cx=w/2,cy=h*.72,cs=zoom,sy=cs*.5,bh=cs*.92,cos=Math.cos(angle),sin=Math.sin(angle);let visible=allCells(active).filter(b=>showAll||b.y<=activeY||(ghost&&b.y===activeY+1));visible.sort((a,b)=>(a.x+a.z)-(b.x+b.z)||a.y-b.y);
+  function proj(x,y,z){let rx=x-active.dimensions.width/2,rz=z-active.dimensions.length/2,xx=rx*cos-rz*sin,zz=rx*sin+rz*cos;return [cx+(xx-zz)*cs*.5,cy+(xx+zz)*sy*.5-y*bh]}
+  // Ground grid
+  ctx.strokeStyle='#294234';ctx.lineWidth=1;for(let i=0;i<=active.dimensions.width;i++){let a=proj(i,0,0),b=proj(i,0,active.dimensions.length);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}for(let z=0;z<=active.dimensions.length;z++){let a=proj(0,0,z),b=proj(active.dimensions.width,0,z);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}
+  function diamond(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((pt,i)=>i?ctx.lineTo(...pt):ctx.moveTo(...pt));ctx.closePath();ctx.fill();ctx.strokeStyle='#17271d';ctx.lineWidth=1;ctx.stroke()}
+  visible.forEach(b=>{let [x0,y0]=proj(b.x,b.y,b.z),[x1,y1]=proj(b.x+1,b.y,b.z),[x2,y2]=proj(b.x+1,b.y,b.z+1),[x3,y3]=proj(b.x,b.y,b.z+1),[a0,b0]=proj(b.x,b.y-1,b.z),[a1,b1]=proj(b.x+1,b.y-1,b.z),[a2,b2]=proj(b.x+1,b.y-1,b.z+1),[a3,b3]=proj(b.x,b.y-1,b.z+1);let col=b.d.color,alpha=(!showAll&&b.y===activeY+1)?0.22:1;ctx.globalAlpha=alpha;diamond([[x3,y3],[x2,y2],[a2,b2],[a3,b3]],shade(col,.72));diamond([[x1,y1],[x2,y2],[a2,b2],[a1,b1]],shade(col,.85));diamond([[x0,y0],[x1,y1],[x2,y2],[x3,y3]],col);ctx.globalAlpha=1;});
+  ctx.fillStyle='#d9e9dd';ctx.font='12px system-ui';ctx.fillText(`View: ${showAll?'All layers':`Through layer ${activeY}`}${ghost?' • next layer ghosted':''}`,14,22);
+  function shade(hex,f){let n=parseInt(hex.slice(1),16),r=Math.min(255,Math.round((n>>16)*f)),g=Math.min(255,Math.round(((n>>8)&255)*f)),b=Math.min(255,Math.round((n&255)*f));return `rgb(${r},${g},${b})`}
+ }
+ function renderMaterials(){let rows=collect(active),total=rows.reduce((a,r)=>a+r.requiredItems,0),got=rows.reduce((a,r)=>a+Math.min(r.requiredItems,gathered[r.key]||0),0),pct=total?Math.round(got/total*100):0;$v('studioMaterials').innerHTML=rows.map(r=>`<div class="studioMaterial"><i class="swatch" style="background:${r.definition.color}"></i><span><b>${r.definition.name}</b><br>${r.stackDisplay} • ${r.remainingItems} remaining</span><input aria-label="Gathered ${r.definition.name}" type="number" min="0" max="${r.requiredItems}" value="${gathered[r.key]||0}" data-gather="${r.key}"></div>`).join('');$v('studioMaterials').querySelectorAll('[data-gather]').forEach(i=>i.onchange=()=>{gathered[i.dataset.gather]=Math.max(0,Math.min(Number(i.max),Number(i.value)||0));persistProgress();renderMaterials()});$v('studioGatherBar').style.width=pct+'%';$v('studioGatherText').textContent=`${pct}% gathered • ${got} of ${total} items collected`;}
+ function persistProgress(){workspace.progress[active.id]={currentLayerY:activeY,gatheredMaterials:gathered,completed:activeY===active.dimensions.height,notes:'',lastUpdated:Date.now()};save()}
+ function renderLayer(){let l=active.layers.find(x=>x.y===activeY)||active.layers[0];$v('studioLayerButtons').innerHTML=active.layers.map(x=>`<button data-y="${x.y}" class="${x.y===activeY?'active':''}">Layer ${x.y}</button>`).join('');$v('studioLayerButtons').querySelectorAll('button').forEach(b=>b.onclick=()=>setLayer(Number(b.dataset.y)));let html='';l.grid.forEach(row=>row.forEach(c=>{let p=cellPlacement(c),d=active.palette[p.key];html+=`<div class="cottageCell" title="${d?d.name:'Empty'}${p.facing?' • '+p.facing:''}" style="background:${d&&p.key!=='.'?d.color:'#d9e1d4'}">${d&&p.key!=='.'?(d.symbol||'') :''}</div>`}));$v('studioTopGrid').style.gridTemplateColumns=`repeat(${active.dimensions.width},minmax(0,1fr))`;$v('studioTopGrid').innerHTML=html;$v('layerCaption').textContent=`Layer ${l.y}: ${l.label} • Front/south is bottom.`;$v('studioStageList').innerHTML=active.stages.map((st,i)=>`<div class="studioStage ${i===stageIndex?'active':''}"><b>${i+1}. ${st.title}</b><p>${st.description}</p>${st.tips?`<p><b>Tip:</b> ${st.tips}</p>`:''}</div>`).join('');$v('stageIntro').textContent=active.stages[stageIndex].description;$v('studioPrev').disabled=stageIndex===0;$v('studioNext').textContent=stageIndex===active.stages.length-1?'Restart ↺':'Next stage →';draw3d()}
+ function setLayer(y){activeY=y;let idx=active.stages.findIndex(s=>s.targetLayers.includes(y));stageIndex=Math.max(0,idx);renderLayer();persistProgress()}
+ function loadBuild(id){active=buildsV7.find(b=>b.id===id)||buildsV7[0];let old=workspace.progress[active.id];activeY=old?.currentLayerY||1;stageIndex=Math.max(0,active.stages.findIndex(s=>s.targetLayers.includes(activeY)));gathered=old?.gatheredMaterials||{};$v('studioTitle').textContent=active.title;$v('studioMeta').textContent=`${active.dimensions.width} × ${active.dimensions.length} × ${active.dimensions.height} • ${active.difficulty} • ~${active.estimatedMinutes} min`;$v('studioCompat').textContent=active.compatibility.bedrock&&active.compatibility.java?'Bedrock + Java':active.compatibility.bedrock?'Bedrock only':'Java only';$v('studioEditionTag').textContent=(workspace.edition||'bedrock').toUpperCase()+(workspace.edition==='bedrock'?' • PS5':' EDITION');$v('studioNotes').textContent=active.compatibility.notes||'No additional edition notes.';$v('statBlocks').textContent=allCells(active).length;$v('statMaterials').textContent=collect(active).length;$v('statLayers').textContent=active.layers.length;$v('studioLegend').innerHTML=Object.entries(active.palette).filter(([k])=>k!=='air').map(([k,d])=>`<span><i style="background:${d.color}"></i>${d.name}</span>`).join('');$v('studioFavorite').textContent=workspace.favorites.includes(active.id)?'★ Saved':'☆ Save build';$v('studioLayerButtons').innerHTML='';renderLayer();renderMaterials();}
+ $v('studioBuildSelect').innerHTML=buildsV7.map(b=>`<option value="${b.id}">${b.title}</option>`).join('');$v('studioBuildSelect').onchange=()=>loadBuild($v('studioBuildSelect').value);$v('studioFavorite').onclick=()=>{workspace.favorites=workspace.favorites||[];workspace.favorites=workspace.favorites.includes(active.id)?workspace.favorites.filter(x=>x!==active.id):[...workspace.favorites,active.id];save();$v('studioFavorite').textContent=workspace.favorites.includes(active.id)?'★ Saved':'☆ Save build'};
+ $v('rotateLeft').onclick=()=>{angle-=Math.PI/8;draw3d()};$v('rotateRight').onclick=()=>{angle+=Math.PI/8;draw3d()};$v('zoomIn').onclick=()=>{zoom=Math.min(48,zoom+3);draw3d()};$v('zoomOut').onclick=()=>{zoom=Math.max(15,zoom-3);draw3d()};$v('showAll').onclick=()=>{showAll=!showAll;$v('showAll').classList.toggle('active',showAll);draw3d()};$v('ghostNext').onclick=()=>{ghost=!ghost;$v('ghostNext').textContent='Ghost next layer: '+(ghost?'on':'off');draw3d()};$v('studioPrev').onclick=()=>{if(stageIndex>0){stageIndex--;setLayer(active.stages[stageIndex].targetLayers[0])}};$v('studioNext').onclick=()=>{stageIndex=stageIndex===active.stages.length-1?0:stageIndex+1;setLayer(active.stages[stageIndex].targetLayers[0])};$v('resetGathered').onclick=()=>{gathered={};persistProgress();renderMaterials()};
+ $v('bv3d').addEventListener('click',e=>{let r=$v('bv3d').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;$v('selectedBlock').textContent='Viewer selection: tap isometric blocks to explore the model. Coordinates are available in the layer grid; use the map for exact X/Z positions.'});
+ $v('exportBuildData').onclick=()=>downloadJSON(active,active.id+'.json');$v('exportProgress').onclick=()=>downloadJSON(workspace.progress[active.id]||{},active.id+'-progress.json');function downloadJSON(obj,name){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+ document.querySelectorAll('nav button[data-page]').forEach(b=>{if(b.dataset.page==='studio')b.addEventListener('click',()=>{workspace.edition=$v('edition').value||workspace.edition;save();$v('studioEditionTag').textContent=workspace.edition.toUpperCase()+(workspace.edition==='bedrock'?' • PS5':' EDITION');draw3d()})});
+ window.addEventListener('resize',draw3d);$v('edition').addEventListener('change',()=>{workspace.edition=$v('edition').value;$v('studioEditionTag').textContent=workspace.edition.toUpperCase()+(workspace.edition==='bedrock'?' • PS5':' EDITION');save()});
+ loadBuild(buildsV7[0].id);
+})();
+
 </script>
 </body></html>
